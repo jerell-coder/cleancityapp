@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détection de Débris</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="style1.css">
+    <link rel="manifest" href="Manifest.json">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Détection de Zones à Débris</h1>
+
+        </header>
+        
+        <div id="map"></div>
+        
+        <div class="controls">
+            <button id="locate-btn">Me localiser</button>
+            <button id="report-btn">Signaler des débris</button>
+            <button id="view-reports-btn">Voir les signalements</button>
+        </div>
+        
+        <div id="report-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Signaler des Débris</h2>
+                <form id="report-form">
+                    <label for="debris-type">Type de débris:</label>
+
+                    <select id="debris-type" required>
+                        
+                        <option value="" >Sélectionnez un type</option>
+                        <option value="plastique">Plastique</option>
+                        <option value="verre">Verre</option>
+                        <option value="metal">Métal</option>
+                        <option value="textile">Textile</option>
+                        <option value="autre">Autre</option>
+                    
+                    </select>
+                    
+                    <label for="debris-amount">Quantité:</label>
+                    <select id="debris-amount" required>
+                        <option value="" disabled selected>Sélectionnez une quantité</option>
+                        <option value="faible">Faible</option>
+                        <option value="moyenne">Moyenne</option>
+                        <option value="forte">Forte</option>
+                    </select>
+                    
+                    <label for="debris-notes">Notes supplémentaires:</label>
+                    <textarea id="debris-notes" rows="3"></textarea>
+                    
+                    <button type="submit">Envoyer le signalement</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="fonctionnement.js"></script>
+</body>
+</html>
